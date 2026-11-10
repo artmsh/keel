@@ -39,10 +39,13 @@ log("{s}", .{nfs4.statusName(status) orelse "unknown"});
 `build.zig.zon`, pinned by hash so a build is tied to the exact numbers it used:
 
 ```zig
-.keel = .{ .url = "https://github.com/artmsh/keel/archive/<commit>.tar.gz", .hash = "…" },
+.keel = .{ .url = "git+https://github.com/artmsh/keel.git#<commit>", .hash = "…" },
 ```
 
-`zig fetch --save https://github.com/artmsh/keel/archive/<commit>.tar.gz` writes that line. Then in `build.zig`:
+`zig fetch --save 'git+https://github.com/artmsh/keel.git#<commit>'` writes that line. Don't use the
+`/archive/<commit>.tar.gz` URL. Zig 0.17.1 hashes that tarball without its `keel/` top directory, but
+caches it with that directory still in place, so the next build in a project fails with "hash mismatch".
+Then in `build.zig`:
 
 ```zig
 const keel = b.dependency("keel", .{ .target = target, .optimize = optimize });
