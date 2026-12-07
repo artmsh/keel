@@ -69,3 +69,7 @@ python3 tools/gen.py --check
 python3 tools/check.py
 zig build test
 ```
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE).
